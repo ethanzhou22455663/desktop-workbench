@@ -1,0 +1,86 @@
+:root {
+  --mint: #46f2f5;
+  --green: #72efaf;
+  --yellow: #ffda68;
+  --signal: var(--mint);
+  --edge: #245960;
+  --muted: #a4b9be;
+}
+
+.app-panel, #close-workbench {
+  --signal: var(--mint);
+}
+
+.hud, .board {
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--signal) 9.5%, #0c1318),
+    color-mix(in srgb, var(--signal) 2.5%, #090e13) 67%,
+    color-mix(in srgb, var(--signal) 5%, #0b171c));
+}
+
+.clock-panel {
+  background:
+    repeating-linear-gradient(132deg, transparent 0 8px, #46f2f520 8px 9px) right bottom / 68px 39px no-repeat,
+    radial-gradient(ellipse at 26% 68%, #12404a, #0f262e 48%, #0a161b);
+}
+
+#date-digits {
+  color: var(--mint);
+  text-shadow: 0 0 10px #46f2f552;
+}
+
+.board-header {
+  background: linear-gradient(105deg, #113d44, #0e1e24 75%);
+}
+
+.board-header h1 {
+  text-shadow: -2px 0 #46f2f580, 0 0 14px #46f2f535;
+}
+
+.completion-filters button[aria-pressed="true"] {
+  background: var(--mint);
+  box-shadow: 0 0 12px #46f2f550;
+}
+
+.task {
+  background: #090f14;
+  border-color: #214549;
+  box-shadow:
+    inset 0 0 19px color-mix(in srgb, var(--task-color) 4.5%, transparent),
+    inset 0 -7px 17.5px -10.5px color-mix(in srgb, var(--task-color) 27.5%, transparent);
+}
+
+.link-row, .app-row {
+  border-color: #203f44;
+}
+
+.danger {
+  color: #091418;
+  background: var(--yellow);
+}
+
+/* 上班进度、金币和快捷网页共用绿色光带 */
+.shift-panel, .token-panel, .shortcut-panel:not(.app-panel) { --signal: var(--green); }
+#shift-progress::-webkit-progress-value { background: var(--green); }
+.task:has(.tag.side) { --task-color: var(--green); }
+.tag.editable.side { color: var(--green); background: #11332a; }
+.tick:checked { accent-color: var(--green); }
+.done { color: #91c6ae; }
+.reward.earned { color: var(--green); text-shadow: 0 0 7px #72efaf45; }
+
+.task-status[data-status="active"],
+.task-status[data-status="review"] { --label-color: var(--mint); }
+.task-status[data-status="paused"],
+.task-status[data-status="pending"] { --label-color: var(--muted); }
+.task-status[data-status="waiting"] { --label-color: var(--yellow); }
+
+.token-panel .meter-heading strong {
+  color: var(--yellow);
+  text-shadow: 0 0 12px #ffda6860;
+}
+
+.token-periods { border-color: #25483b; }
+.token-track { background: #142a24; border-color: #32684f; }
+.token-bar { background: #4bb78a; }
+.token-day:last-child .token-bar { background: var(--green); box-shadow: 0 0 8px #72efaf88; }
+.board-footer #save-state { color: var(--yellow); }

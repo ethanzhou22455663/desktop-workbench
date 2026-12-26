@@ -1,0 +1,46 @@
+body {
+  background:
+    linear-gradient(#ffffff07 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff07 1px, transparent 1px),
+    #000;
+  background-size: 34px 34px, 34px 34px, auto;
+}
+body::before { background: repeating-linear-gradient(0deg, #ffffff04 0 1px, transparent 1px 4px); }
+
+.hud, .board {
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--signal) 6%, #10101d),
+    #0c0c16 70%,
+    color-mix(in srgb, var(--signal) 3%, #0c0c16));
+  box-shadow:
+    0 0 19px color-mix(in srgb, var(--signal) 19%, transparent),
+    inset 0 -24px 36px -22px color-mix(in srgb, var(--signal) 19%, transparent);
+}
+.clock-panel {
+  background:
+    repeating-linear-gradient(132deg, transparent 0 8px, #00fff220 8px 9px) right bottom / 68px 39px no-repeat,
+    radial-gradient(ellipse at 26% 68%, #102c31, #101729 48%, #0d0b17);
+}
+.task {
+  --task-color: var(--mint);
+  background: #0a0d18;
+  border-color: #2a495c;
+  box-shadow: inset 0 -5px 14px -10px color-mix(in srgb, var(--task-color) 20%, transparent);
+}
+.task:has(.tag.side) { --task-color: var(--pink); }
+
+.hud::after, .board::after {
+  width: calc(100% + 4px);
+  height: 4px;
+  border: 0;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--signal) 65%, transparent),
+    var(--signal) 28%,
+    color-mix(in srgb, var(--signal) 60%, white) 52%,
+    var(--signal) 76%,
+    color-mix(in srgb, var(--signal) 65%, transparent));
+  box-shadow:
+    0 0 7px color-mix(in srgb, var(--signal) 75%, transparent),
+    0 3px 16px color-mix(in srgb, var(--signal) 48%, transparent);
+  filter: none;
+}

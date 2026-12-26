@@ -1,0 +1,14 @@
+# 用户运行数据（真实任务、快捷方式、浏览器配置，保护不入库）
+data/
+shortcuts/
+
+# 日志
+Workbench.log
+
+# 构建产物与依赖（build.ps1 会自动下载还原）
+packages/
+Workbench.exe
+Workbench-Update.exe
+Microsoft.Web.WebView2.Core.dll
+Microsoft.Web.WebView2.Wpf.dll
+WebView2Loader.dll

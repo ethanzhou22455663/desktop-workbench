@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>栖屿 · 面板光晕增强预览</title>
+  <link rel="stylesheet" href="../web/desktop.css">
+  <link rel="stylesheet" href="../web/cyber.css">
+  <link rel="stylesheet" href="../web/glow.css">
+  <link rel="stylesheet" href="../web/cyan.css">
+  <script defer src="../web/desktop.js"></script>
+  <script defer src="../web/board.js"></script>
+  <script defer src="../web/cyber.js"></script>
+  <script defer src="../web/links.js"></script>
+  <style>
+    .hud, .board {
+      background: linear-gradient(155deg,
+        color-mix(in srgb, var(--signal) 9.5%, #0c1318),
+        color-mix(in srgb, var(--signal) 2.5%, #090e13) 67%,
+        color-mix(in srgb, var(--signal) 5%, #0b171c));
+    }
+
+    .clock-panel {
+      background:
+        repeating-linear-gradient(132deg, transparent 0 8px, #46f2f520 8px 9px) right bottom / 68px 39px no-repeat,
+        radial-gradient(ellipse at 26% 68%, #12404a, #0f262e 48%, #0a161b);
+    }
+
+    .board-header {
+      background: linear-gradient(105deg, #113d44, #0e1e24 75%);
+    }
+
+    .task {
+      box-shadow:
+        inset 0 0 19px color-mix(in srgb, var(--task-color) 4.5%, transparent),
+        inset 0 -7px 17.5px -10.5px color-mix(in srgb, var(--task-color) 27.5%, transparent);
+    }
+  </style>
+</head>
+<body>
+  <main class="dashboard">
+    <div class="summary">
+      <section class="hud clock-panel" aria-labelledby="clock-title">
+        <h2 id="clock-title"><span aria-hidden="true">/</span> 本地时间</h2>
+        <time id="clock"></time>
+        <p id="clock-date" hidden></p>
+        <time id="neon-date"><strong id="date-digits"></strong><span id="date-weekday"></span></time>
+      </section>
+      <section class="hud shift-panel" aria-labelledby="shift-title">
+        <div class="meter-heading">
+          <h2 id="shift-title"><span aria-hidden="true">/</span> 上班进度</h2>
+          <strong id="shift-percent">0%</strong>
+        </div>
+        <div class="battery">
+          <progress id="shift-progress" max="1" value="0" aria-label="上班时间已过去的比例"></progress>
+        </div>
+        <div class="shift-hours"><time>08:30</time><time>18:00</time></div>
+        <p id="shift-status"></p>
+      </section>
+      <section class="hud token-panel" aria-labelledby="token-title">
+        <div class="meter-heading">
+          <h2 id="token-title"><span aria-hidden="true">/</span> 累计获取金币</h2>
+          <strong id="total-tokens">◆ 0</strong>
+        </div>
+        <div class="token-periods">
+          <div><span>今日获取</span><strong id="today-tokens">◆ 0</strong></div>
+          <div><span>最近 7 天</span><strong id="week-tokens">◆ 0</strong></div>
+        </div>
+        <ol id="token-history" aria-label="最近七天每日获得的金币"></ol>
+      </section>
+    </div>
+    <div class="hud-grid">
+        <section class="glass board" aria-labelledby="board-title">
+    <div class="board-header">
+      <div><div class="eyebrow board-eyebrow"><span aria-hidden="true">✧</span> QUEST LOG</div><h1 id="board-title">任务看板</h1></div>
+      <button class="primary" id="new-task"><span aria-hidden="true">＋</span> 新建任务</button>
+    </div>
+    <div class="board-tools">
+      <div class="segments" aria-label="筛选任务">
+        <button data-filter="all" aria-pressed="true">全部</button>
+        <button data-filter="main" aria-pressed="false">主线</button>
+        <button data-filter="side" aria-pressed="false">支线</button>
+      </div>
+      <span id="board-count" class="muted"></span>
+    </div>
+    <div id="task-list"></div>
+    <footer class="board-footer">
+      <button type="button" class="primary" id="close-workbench">退出工作台</button>
+      <span id="save-state" role="status" data-errors-only hidden></span>
+      <span class="edit-hint">点击标题即可编辑</span>
+    </footer>
+  </section>
+      <aside class="shortcuts" aria-label="快捷入口">
+        <section class="hud shortcut-panel" aria-labelledby="web-title">
+          <div class="shortcut-heading"><h2 id="web-title"><span aria-hidden="true">/</span> 快捷网页</h2><button class="primary" type="button" id="new-link">＋ 添加链接</button></div>
+          <ul id="links-list"></ul>
+          <p id="links-empty" class="shortcut-empty">暂无快捷网页。</p>
+          <p class="shortcut-status" id="links-status" role="status"></p>
+        </section>
+        <section class="hud shortcut-panel app-panel" aria-labelledby="app-title">
+          <div class="shortcut-heading"><h2 id="app-title"><span aria-hidden="true">/</span> 快捷应用启动</h2><button id="open-shortcuts" class="primary" type="button">打开文件夹</button></div>
+          <ul id="apps-list" class="shortcut-list"></ul>
+          <p id="apps-empty" class="shortcut-empty">把 .lnk 快捷方式放入 shortcuts 文件夹，应用会自动显示。</p>
+          <p class="shortcut-status" id="shortcut-status" role="status"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <dialog id="link-dialog">
+    <form id="link-form">
+      <h2 id="link-dialog-title">添加链接</h2>
+      <label>备注（选填） <input name="note" maxlength="120" placeholder="例如 工作文档"></label>
+      <label>链接 <input name="address" required maxlength="2048" inputmode="url" placeholder="https://example.com"></label>
+      <div class="dialog-actions">
+        <button type="button" id="delete-link" class="danger" hidden>删除</button>
+        <button type="button" id="cancel-link">取消</button>
+        <button type="submit" class="primary">保存链接</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="task-dialog">
+    <form id="task-form">
+      <h2>新建任务</h2>
+      <label>任务名称 <input name="title" required maxlength="120" placeholder="输入任务名称"></label>
+      <label>任务类型 <select name="kind"><option value="main">主线任务</option><option value="side">支线任务</option></select></label>
+      <label>截止日期 <input name="due" type="date"></label>
+      <div class="dialog-actions"><button type="button" id="cancel-task">取消</button><button class="primary" type="submit">创建任务</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog">
+    <form id="delete-form">
+      <h2>删除此项？</h2>
+      <p>此项及其下的全部进度点都会删除。</p>
+      <div class="dialog-actions"><button type="button" id="cancel-delete" autofocus>取消</button><button class="danger" type="submit">删除</button></div>
+    </form>
+  </dialog>
+
+</body>
+</html>
